@@ -59,7 +59,7 @@
 learn/
 ├─ README.md
 ├─ requirements.txt          # 直接依赖清单
-├─ .env                      # 本地运行配置（含密钥，禁止提交到仓库）
+├─ .env                      # 运行配置（占位值，按本机环境修改）
 ├─ .gitignore                # 版本管理忽略规则
 ├─ config/                   # 全局配置
 ├─ processor/                # LangGraph 工作流（导入 / 查询）
@@ -358,7 +358,7 @@ pip install -r requirements.txt
 
 ### 5.3 配置 `.env`
 
-在项目根目录创建 `.env`，字段见第 7 节。其中：
+项目根目录已提供 `.env`（占位值），按本机环境修改即可，字段说明见第 7 节。其中：
 
 ```ini
 DATA_BASED_ROOT_DIR=web/rag
@@ -477,27 +477,7 @@ Milvus 数据路径（`data/milvus.db`）和 BGE-M3 模型路径（`models/bge-m
 
 ---
 
-## 9. 上库（提交到代码仓库）前请务必注意
-
-当前 `.env` 里有真实的 API Key。提交前一定要排除敏感文件和运行产物，否则密钥会泄露到 Git 历史里。
-
-仓库根目录已经提供了 [`.gitignore`](.gitignore)，上传前请确认它至少覆盖：
-
-- `.env`、`.env.*`（保留 `.env.example` 作为模板）
-- `.venv/`、`__pycache__/`、`*.py[cod]`
-- `data/milvus.db/`、`web/rag/`（运行产生的数据库和上传文件）
-- `models/bge-m3/`（约 2.2 GB，按第 3.7 节自行下载）
-- 日志文件与 IDE 目录
-
-另外建议：
-
-- 仓库里只提交 `.env.example`（占位值），不要提交 `.env`；
-- 如果密钥曾经被提交或推送到公开仓库，请立即到对应平台**吊销并更换** API Key；
-- `docs/` 中的绝对路径（如 `D:\deep\b\od\learn`）是示例环境路径，按本机实际位置调整即可。
-
----
-
-## 10. 参考文档
+## 9. 参考文档
 
 - [`docs/FLOWCHARTS.md`](docs/FLOWCHARTS.md)：导入 / 查询两张流程图与调用链（推荐先读）
 - [`docs/MEDICAL_KB_FLOW.md`](docs/MEDICAL_KB_FLOW.md)：项目定位与整体流程
